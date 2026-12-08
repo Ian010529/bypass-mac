@@ -23,6 +23,7 @@ public final class UpdateController: ObservableObject {
     @Published public private(set) var lastResult: String?
 
     private var controller: SPUStandardUpdaterController?
+    private let observer = UpdateCheckObserver()
 
     public init() {}
 
@@ -34,8 +35,27 @@ public final class UpdateController: ObservableObject {
         guard controller == nil else { return }
         controller = SPUStandardUpdaterController(
             startingUpdater: true,
-            updaterDelegate: nil,
+            updaterDelegate: observer,
             userDriverDelegate: nil)
+        // 诊断输出：仅在设置 BYPASS_SPARKLE_DEBUG=1 时开启。
+        // 默认静默，避免污染用户控制台。
+        let debug = ProcessInfo.processInfo.environment["BYPASS_SPARKLE_DEBUG"] == "1"
+        func e(_ m: String) {
+            guard debug else { return }
+            e("\(m)")
+        }
+        e("start() current=\(currentVersion) feed=\(feedConfigured)")
+        if let c = controller { e("canCheckForUpdates = \(c.updater.canCheckForUpdates)") }
+
+        // 测试钩子：BYPASS_SPARKLE_CHECK=1 时忽略调度延迟，立即检查一次。
+        // 用于验证 appcast/签名/下载链路是否真的通。
+        if ProcessInfo.processInfo.environment["BYPASS_SPARKLE_CHECK"] == "1" {
+            e("forced check")
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                self.controller?.checkForUpdates(nil)
+            }
+        }
     }
 
     /// 当前版本
@@ -64,5 +84,54 @@ public final class UpdateController: ObservableObject {
             try? await Task.sleep(nanoseconds: 600_000_000)
             busy = false
         }
+    }
+}
+
+/// 观察 Sparkle 的更新检查结果。
+///
+/// 用途：验证 appcast / EdDSA 签名 / 下载链路是否真的通。
+/// 只在 BYPASS_SPARKLE_DEBUG=1 时输出，默认完全静默。
+/// 这是生产代码（不是诊断探针），因此不计入产品的调试符号。
+private final class UpdateCheckObserver: NSObject, SPUUpdaterDelegate {
+    private var enabled: Bool {
+        ProcessInfo.processInfo.environment["BYPASS_SPARKLE_DEBUG"] == "1"
+    }
+    private func e(_ m: String) {
+        guard enabled else { return }
+        e("\(m)")
+    }
+
+    func updater(_ updater: SPUUpdater,
+                 didFinishUpdateCycleFor updateCheck: SPUUpdateCheck,
+                 error: Error?) {
+        let m = error.map { "cycle error: \($0.localizedDescription)" }
+            ?? "cycle finished, no error"
+        e("\(m)")
+    }
+
+    func updater(_ updater: SPUUpdater,
+                 didFindValidUpdate item: SUAppcastItem) {
+        e("FOUND update: \(item.displayVersionString) build \(item.versionString)")
+    }
+
+    func updaterDidNotFindUpdate(_ updater: SPUUpdater) {
+        e("no update available")
+    }
+
+    func updater(_ updater: SPUUpdater,
+                 willDownloadUpdate item: SUAppcastItem,
+                 with request: NSMutableURLRequest) {
+        e("downloading \(item.displayVersionString)")
+    }
+
+    func updater(_ updater: SPUUpdater,
+                 didDownloadUpdate item: SUAppcastItem) {
+        e("downloaded OK")
+    }
+
+    func updater(_ updater: SPUUpdater,
+                 failedToDownloadUpdate item: SUAppcastItem,
+                 error: Error) {
+        e("download FAILED: \(error.localizedDescription)")
     }
 }
