@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分流抢票 Mac · 下载</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+         max-width: 640px; margin: 72px auto; padding: 0 24px;
+         line-height: 1.65; color: #1d1d1f; background: #fff;
+         -webkit-font-smoothing: antialiased; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #f5f5f7; background: #000; }
+    code, pre, .card, .tip { background: #1d1d1f !important; }
+    .note, .sub { color: #a1a1a6 !important; }
+    .card { border-color: #2d2d2f !important; }
+  }
+  h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.025em; margin: 0 0 6px; }
+  h3 { font-size: 14px; font-weight: 600; margin: 40px 0 12px;
+       text-transform: uppercase; letter-spacing: 0.06em; color: #6e6e73; }
+  .sub { color: #6e6e73; font-size: 16px; margin: 0; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 28px 0 0; }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+  .card { border: 1px solid #d2d2d7; border-radius: 14px; padding: 22px 20px;
+          background: #fbfbfd; text-decoration: none; color: inherit;
+          display: block; transition: all .16s ease; }
+  .card:hover { border-color: #0071e3; transform: translateY(-2px); }
+  .card.rec { border-color: #0071e3; border-width: 2px; padding: 21px 19px; }
+  .card .tag { display: inline-block; font-size: 11px; font-weight: 600;
+               color: #0071e3; background: rgba(0,113,227,.1);
+               padding: 3px 9px; border-radius: 20px; margin-bottom: 10px; }
+  .card .name { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+  .card .meta { font-size: 13px; color: #6e6e73; }
+  .card .dl { font-size: 13px; color: #0071e3; font-weight: 500; margin-top: 12px; }
+  .tip { background: rgba(0,113,227,.07); border-radius: 12px; padding: 18px 20px; margin: 26px 0; }
+  .tip .t { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .tip .d { font-size: 13px; color: #6e6e73; line-height: 1.6; margin-bottom: 12px; }
+  code { background: #f5f5f7; padding: 2px 7px; border-radius: 5px; font-size: 13px;
+         font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .note { color: #6e6e73; font-size: 14px; }
+  pre { background: #f5f5f7; padding: 16px 18px; border-radius: 10px;
+        overflow-x: auto; font-size: 13px; margin: 12px 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  ul { padding-left: 20px; margin: 10px 0; }
+  li { margin: 7px 0; font-size: 14px; }
+  footer { margin-top: 60px; padding-top: 26px; border-top: 1px solid #d2d2d7;
+           font-size: 12px; color: #6e6e73; }
+  a { color: #0071e3; }
+  .warn { background: rgba(255,149,0,.08); border-left: 3px solid #ff9500;
+          padding: 12px 16px; border-radius: 6px; font-size: 14px; margin: 16px 0; }
+</style>
+</head>
+<body>
+
+<h1>分流抢票</h1>
+<p class="sub">12306 抢票工具的 macOS 原生版 · Swift/SwiftUI 重写</p>
+
+<div class="cards">
+  <a class="card rec" href="BypassMac-1.0.1-arm64.zip" id="card-arm">
+    <span class="tag">Apple Silicon</span>
+    <div class="name">arm64 版</div>
+    <div class="meta">M1 / M2 / M3 / M4 · 2.4 MB</div>
+    <div class="dl">下载 →</div>
+  </a>
+  <a class="card" href="BypassMac-1.0.1-x86_64.zip" id="card-intel">
+    <span class="tag">Intel</span>
+    <div class="name">x86_64 版</div>
+    <div class="meta">Intel Mac · 2.5 MB</div>
+    <div class="dl">下载 →</div>
+  </a>
+</div>
+
+<p class="note" style="margin-top:14px">
+不确定用哪个？<strong>苹果菜单 → 关于本机</strong>，看「芯片」：
+写着「Apple M…」选 arm64，写着「Intel Core…」选 x86_64。
+</p>
+
+<div class="tip">
+  <div class="t">第一次用？先读这份说明</div>
+  <div class="d">包含架构选择、安装步骤、三个安全警告，以及一条<strong>不花钱</strong>的试用路径。</div>
+  <a href="https://github.com/Ian010529/bypass-mac/blob/main/TESTERS.md"
+     style="font-size:14px;font-weight:500">打开试用说明 →</a>
+</div>
+
+<h3>首次安装</h3>
+<div class="warn">
+  本版未做 Apple 公证，首次打开会被 macOS 拦一次。<strong>不需要终端命令</strong>，按下面点鼠标即可。
+</div>
+
+<p class="note" style="margin-bottom:8px"><strong>① 解压 zip，把 App 拖进「应用程序」，然后双击它</strong></p>
+<p class="note">会弹出「未打开"BypassMac"」，点 <strong>「完成」</strong>。</p>
+<p class="note" style="color:#d70015;font-size:13px;margin-top:6px">
+  ⚠️ 不要点「移到废纸篓」——那会删掉 App，需要重新下载。
+</p>
+
+<p class="note" style="margin:22px 0 8px"><strong>② 打开「系统设置」→「隐私与安全性」</strong></p>
+<p class="note">右侧<strong>滚动到最底部</strong>，在「安全性」区域会看到：</p>
+<pre style="white-space:normal">已阻止"BypassMac"以保护 Mac。
+Apple 无法验证"BypassMac"是否包含可能危害 Mac 安全
+或泄漏隐私的恶意软件。              [ 仍要打开 ]</pre>
+<p class="note">点 <strong>「仍要打开」</strong>。App 会<strong>直接启动</strong>，不需要输入密码。</p>
+<p class="note">关掉系统设置，<strong>以后双击就能开</strong>（这个例外是持久的，重启也有效）。</p>
+
+<div class="warn" style="background:rgba(0,113,227,.07);border-left-color:#0071e3">
+  <strong>找不到「仍要打开」？</strong><br>
+  这个按钮只在拦截发生后 <strong>1 小时内</strong>出现。<br>
+  重新双击一次 App（触发拦截），立刻回「隐私与安全性」看。
+</div>
+
+<details style="margin-top:18px">
+  <summary class="note" style="cursor:pointer;font-weight:500">会用终端？这里有个更快的办法</summary>
+  <pre>xattr -d com.apple.quarantine /Applications/BypassMac.app</pre>
+  <p class="note">执行后直接双击就能开。</p>
+</details>
+
+<details>
+  <summary class="note" style="cursor:pointer;font-weight:500">为什么网上说「右键 → 打开」，但我这里没有？</summary>
+  <p class="note">
+    因为那个方法在 <strong>macOS 15 (Sequoia) 及以后已被 Apple 移除</strong>。<br>
+    macOS 14 及更早：右键打开 → 弹窗里有「打开」按钮，可以绕过。<br>
+    macOS 15 / 26：弹窗只剩「完成」和「移到废纸篓」，必须走系统设置。
+  </p>
+</details>
+
+<p class="note" style="margin-top:18px">
+  <strong>装好之后的所有更新都是自动的</strong>，不需要再走这个流程。
+</p>
+
+<h3>首次使用</h3>
+<ul class="note">
+  <li>需要<strong>扫码登录</strong> 12306（登录态存本机，之后免扫）</li>
+  <li>账号下需已有乘车人</li>
+  <li>系统通知默认关闭，建议到「系统设置 → 通知 → 分流抢票」打开——
+      否则抢到票你可能不知道</li>
+</ul>
+
+<h3>系统要求</h3>
+<ul class="note">
+  <li>macOS 13.0 (Ventura) 或更高</li>
+  <li>约 30 MB 磁盘空间</li>
+</ul>
+
+<h3>自动更新</h3>
+<p class="note">
+App 每 6 小时检查一次更新，也可在「设置 → 关于 → 检查更新」手动触发。<br>
+两个架构各有独立更新源，不会串包。
+</p>
+
+<footer>
+仅供个人学习与自用；请遵守 12306 使用条款，勿用于代购、倒票等行为。<br><br>
+<a href="https://github.com/Ian010529/bypass-mac">源码</a> ·
+<a href="https://github.com/Ian010529/bypass-mac/releases">所有版本</a> ·
+<a href="appcast-arm64.xml">arm64 更新源</a> ·
+<a href="appcast-x86_64.xml">x86_64 更新源</a>
+</footer>
+
+<script>
+(function () {
+  try {
+    var gl = document.createElement('canvas').getContext('webgl');
+    if (!gl) return;
+    var ext = gl.getExtension('WEBGL_debug_renderer_info');
+    if (!ext) return;
+    var r = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '';
+    var arm = document.getElementById('card-arm');
+    var intel = document.getElementById('card-intel');
+    if (/Apple\s*M\d/i.test(r)) {
+      intel.classList.remove('rec'); arm.classList.add('rec');
+    } else if (/Intel|AMD|Radeon/i.test(r)) {
+      arm.classList.remove('rec'); intel.classList.add('rec');
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
