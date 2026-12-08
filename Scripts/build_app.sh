@@ -5,6 +5,9 @@ cd "$(dirname "$0")/.."
 ROOT="$PWD"
 APP="$ROOT/build/BypassMac.app"
 CONFIG=${1:-release}
+# ARCH: arm64 | x86_64 | universal（默认 universal）
+# 分架构发布时用 arm64 / x86_64，各自带独立的 appcast。
+ARCH=${2:-${ARCH:-universal}}
 
 # 版本号从 VERSION 文件读取，避免硬编码在脚本里。
 # 支持 BUILD_NUMBER 环境变量覆盖（CI 用）。
@@ -17,18 +20,36 @@ echo "版本: $VERSION ($BUILD_NUMBER)"
 export CLANG_MODULE_CACHE_PATH="$ROOT/.build-cache/clang"
 export SWIFTPM_MODULECACHE_OVERRIDE="$ROOT/.build-cache/swiftpm"
 
-echo "[1/5] swift build ($CONFIG)"
-swift build -c "$CONFIG" --disable-sandbox \
-  --cache-path .build-cache/spm --scratch-path .build 2>&1 \
-  | grep -vE "not accessible|disabling user-level" || true
+echo "[1/5] swift build ($CONFIG / $ARCH)"
 
-BIN="$ROOT/.build/$CONFIG/BypassMac"
+GITOK=(env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.bareRepository GIT_CONFIG_VALUE_0=all)
+
+if [ "$ARCH" = "x86_64" ]; then
+  # 交叉编译：只产出 x86_64（Intel Mac 专用包）
+  "${GITOK[@]}" swift build -c "$CONFIG" --triple x86_64-apple-macosx13.0 \
+    --disable-sandbox --cache-path .build-cache/spm-x86 \
+    --scratch-path .build-x86 2>&1 \
+    | grep -vE "not accessible|disabling user-level" || true
+  BIN="$ROOT/.build-x86/$CONFIG/BypassMac"
+else
+  swift build -c "$CONFIG" --disable-sandbox \
+    --cache-path .build-cache/spm --scratch-path .build 2>&1 \
+    | grep -vE "not accessible|disabling user-level" || true
+  BIN="$ROOT/.build/$CONFIG/BypassMac"
+fi
 [ -x "$BIN" ] || { echo "构建失败：找不到 $BIN"; exit 1; }
 
 echo "[2/5] 组装 App bundle"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/Music"
 cp "$BIN" "$APP/Contents/MacOS/BypassMac"
+
+case "$ARCH" in
+  arm64)  FEED_NAME="appcast-arm64.xml" ;;
+  x86_64) FEED_NAME="appcast-x86_64.xml" ;;
+  *)      FEED_NAME="appcast.xml" ;;
+esac
+echo "架构: $ARCH   更新源: $FEED_NAME"
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -47,9 +68,12 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>NSHighResolutionCapable</key> <true/>
     <key>LSApplicationCategoryType</key> <string>public.app-category.utilities</string>
     <!-- 自动更新（Sparkle 2） -->
-    <!-- SUFeedURL 指向 GitHub Pages 上的 appcast.xml -->
+    <!-- SUFeedURL 按架构区分。
+         为什么：如果两种架构共用一个 appcast，Intel 用户会收到
+         arm64-only 的更新包，更新完 App 直接无法启动。
+         因此拆发布时每个架构必须指向自己的 feed。 -->
     <key>SUFeedURL</key>
-    <string>https://ian010529.github.io/bypass-mac/appcast.xml</string>
+    <string>https://ian010529.github.io/bypass-mac/${FEED_NAME}</string>
     <!-- EdDSA 公钥：与私钥配对，私钥只在本机 Keychain -->
     <key>SUPublicEDKey</key>
     <string>vf1JP5pRzjIx5bgydKMfRw2prKZ4zi/sWMjkPkTF6JI=</string>
@@ -102,8 +126,7 @@ echo "[4.5/5] 合并通用二进制（arm64 + x86_64）"
 # 只有 arm64 的包在 Intel Mac 上会被直接拒绝启动（"需要 Rosetta" 也不行，
 # 因为 Rosetta 只转译 x86_64→arm64，反向不支持）。
 # 因此发布版必须同时含两种架构。
-UNIVERSAL="${UNIVERSAL:-1}"
-if [ "$UNIVERSAL" = "1" ]; then
+if [ "$ARCH" = "universal" ]; then
   X86_BIN="$ROOT/.build-x86/release/BypassMac"
   if [ ! -f "$X86_BIN" ]; then
     echo "  构建 x86_64…"
@@ -122,8 +145,10 @@ if [ "$UNIVERSAL" = "1" ]; then
   else
     echo "  ⚠️ 缺 x86_64 产物，仅含 arm64（Intel Mac 无法运行）"
   fi
+elif [ "$ARCH" = "x86_64" ]; then
+  echo "  分架构发布：仅 x86_64（Intel）"
 else
-  echo "  跳过（UNIVERSAL=0），仅 arm64"
+  echo "  分架构发布：仅 arm64（Apple Silicon）"
 fi
 
 echo "[5/5] ad-hoc 签名"

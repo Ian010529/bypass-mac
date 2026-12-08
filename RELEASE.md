@@ -37,28 +37,62 @@ Sparkle 用 **EdDSA(ed25519)** 校验更新包，这套签名与 Apple 代码签
 .build/artifacts/sparkle/Sparkle/bin/generate_keys -f sparkle_private.key
 ```
 
+## 分架构发布（arm64 / x86_64）
+
+**两个架构必须分开打包、各自独立 appcast。**
+如果共用一个 feed，Intel 用户会收到 arm64-only 的更新包，
+更新后 App 直接无法启动。
+
+| 架构 | 构建 | 更新源 |
+|---|---|---|
+| Apple Silicon | `build_app.sh release arm64` | `appcast-arm64.xml` |
+| Intel | `build_app.sh release x86_64` | `appcast-x86_64.xml` |
+| 通用（本机自用） | `build_app.sh release` | `appcast.xml` |
+
+`Info.plist` 的 `SUFeedURL` 由 `ARCH` 自动切换，无需手改。
+
 ## 发布流程
 
 ```bash
 # 1. 改版本号
 echo "1.0.1" > VERSION
 
-# 2. 构建（会内嵌 Sparkle 并补 rpath）
-Scripts/build_app.sh release
+# 2. 两个架构分别构建 + 打包签名
+BUILD_NUMBER=$(date +%Y%m%d%H%M)
+Scripts/build_app.sh release arm64   && Scripts/make_appcast.sh arm64
+Scripts/build_app.sh release x86_64  && Scripts/make_appcast.sh x86_64
 
-# 3. 安全检查（必须通过）
+# 3. 安全检查（每个架构都要过）
 Scripts/verify_release.sh
 
-# 4. 打包 + EdDSA 签名 + 生成 appcast
-Scripts/make_appcast.sh
-# 产物: build/appcast/BypassMac-1.0.1.zip
-#       build/appcast/appcast.xml
+# 4. 推到 gh-pages，根目录需含：
+#      index.html
+#      appcast-arm64.xml     BypassMac-<ver>-arm64.zip
+#      appcast-x86_64.xml    BypassMac-<ver>-x86_64.zip
 
-# 5. 推到 GitHub Pages
-#    gh-pages 分支根目录需包含:
-#      appcast.xml
-#      BypassMac-1.0.1.zip
+# 5. 建两个 GitHub Release 并上传对应 zip
+#      v<ver>-arm64 / v<ver>-x86_64
 ```
+
+## 本地验证 x86_64
+
+交叉编译只能证明「能编译」，不能证明「能运行」。
+本机装 Rosetta 后可以实测：
+
+```bash
+softwareupdate --install-rosetta --agree-to-license
+Scripts/build_app.sh release x86_64
+open build/BypassMac.app     # 窗口能出现才算通过
+```
+
+## 更新检测自测
+
+```bash
+BYPASS_SPARKLE_DEBUG=1 BYPASS_SPARKLE_CHECK=1 \
+  build/BypassMac.app/Contents/MacOS/BypassMac
+# 期望输出: [sparkle] FOUND update: 1.0.1 build ...
+```
+
 
 ## GitHub Pages 设置
 

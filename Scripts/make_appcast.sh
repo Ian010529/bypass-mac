@@ -19,6 +19,14 @@ APP="$ROOT/build/BypassMac.app"
 OUT="$ROOT/build/appcast"
 SPARKLE_BIN="$ROOT/.build/artifacts/sparkle/Sparkle/bin"
 
+# ARCH: arm64 | x86_64 | universal
+ARCH=${1:-${ARCH:-universal}}
+case "$ARCH" in
+  arm64)  FEED_NAME="appcast-arm64.xml";  SUFFIX="-arm64" ;;
+  x86_64) FEED_NAME="appcast-x86_64.xml"; SUFFIX="-x86_64" ;;
+  *)      FEED_NAME="appcast.xml";        SUFFIX="" ;;
+esac
+
 VERSION=$(cat "$ROOT/VERSION" 2>/dev/null | tr -d '\n ' || echo "0.0.0")
 [ -z "$VERSION" ] && VERSION="0.0.0"
 BUILD=${BUILD_NUMBER:-$(plutil -extract CFBundleVersion raw "$APP/Contents/Info.plist" 2>/dev/null || date +%Y%m%d%H%M)}
@@ -28,7 +36,7 @@ if [ "${1:-}" = "--zip" ] && [ -n "${2:-}" ]; then
   ZIP="$2"
 else
   mkdir -p "$OUT"
-  ZIP="$OUT/BypassMac-$VERSION.zip"
+  ZIP="$OUT/BypassMac-$VERSION$SUFFIX.zip"
   echo "打包 $APP → $ZIP"
   # --keepParent 让 zip 内含 BypassMac.app 这一层，Sparkle 需要
   rm -f "$ZIP"
@@ -64,16 +72,16 @@ PUBDATE=$(LC_ALL=C date -u "+%a, %d %b %Y %H:%M:%S +0000")
 MIN_OS=$(plutil -extract LSMinimumSystemVersion raw "$APP/Contents/Info.plist" 2>/dev/null || echo "13.0")
 ZIPNAME=$(basename "$ZIP")
 
-cat > "$OUT/appcast.xml" <<XML
+cat > "$OUT/$FEED_NAME" <<XML
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
     <title>分流抢票 Mac</title>
-    <link>https://ian010529.github.io/bypass-mac/appcast.xml</link>
+    <link>https://ian010529.github.io/bypass-mac/${FEED_NAME}</link>
     <description>分流抢票 macOS 版更新</description>
     <language>zh-CN</language>
     <item>
-      <title>Version ${VERSION}</title>
+      <title>Version ${VERSION} (${ARCH})</title>
       <pubDate>${PUBDATE}</pubDate>
       <sparkle:version>${BUILD}</sparkle:version>
       <sparkle:shortVersionString>${VERSION}</sparkle:shortVersionString>
@@ -89,10 +97,10 @@ cat > "$OUT/appcast.xml" <<XML
 XML
 
 echo
-echo "✅ 生成: $OUT/appcast.xml"
+echo "✅ 生成: $OUT/$FEED_NAME  (架构: $ARCH)"
 echo "   zip:    $ZIP ($LENGTH 字节)"
 echo "   version ${VERSION} (build ${BUILD})"
 echo
 echo "发布步骤:"
 echo "  1. 把 $ZIP 和 $OUT/appcast.xml 推到 GitHub Pages 分支"
-echo "  2. 确认可访问: https://ian010529.github.io/bypass-mac/appcast.xml"
+echo "  2. 确认可访问: https://ian010529.github.io/bypass-mac/${FEED_NAME}"
