@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-final/arm64-apple-macosx/debug/DevToolsCLI.build/primary.swiftdeps"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/DevToolsCLI/main.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-final/arm64-apple-macosx/debug/DevToolsCLI.build/main.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-final/arm64-apple-macosx/debug/DevToolsCLI.build/main.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-final/arm64-apple-macosx/debug/DevToolsCLI.build/main~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-final/arm64-apple-macosx/debug/DevToolsCLI.build/main.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-final/arm64-apple-macosx/debug/DevToolsCLI.build/main.dia"
+  }
+}

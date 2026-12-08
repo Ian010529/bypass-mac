@@ -35,7 +35,7 @@ public enum LogGrowthProbe {
             let logURL = Store.shared.logFileURL()
             let before = (try? FileManager.default.attributesOfItem(
                 atPath: logURL.path)[.size] as? Int) ?? 0
-            print("起始大小: \(before ?? 0)")
+            print("起始大小: \(before)")
 
             await engine.startAll()
             try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
@@ -45,7 +45,7 @@ public enum LogGrowthProbe {
 
             let after = (try? FileManager.default.attributesOfItem(
                 atPath: logURL.path)[.size] as? Int) ?? 0
-            let grew = (after ?? 0) - (before ?? 0)
+            let grew = after - before
             let perHour = Double(grew) / seconds * 3600
             print(String(format: "%.0f 秒增长 %d 字节", seconds, grew))
             print(String(format: "推算每小时 %.1f MB", perHour / 1024 / 1024))

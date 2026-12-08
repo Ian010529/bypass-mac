@@ -98,6 +98,34 @@ else
   echo "  ⚠️ 未找到 Sparkle.framework，自动更新将不可用"
 fi
 
+echo "[4.5/5] 合并通用二进制（arm64 + x86_64）"
+# 只有 arm64 的包在 Intel Mac 上会被直接拒绝启动（"需要 Rosetta" 也不行，
+# 因为 Rosetta 只转译 x86_64→arm64，反向不支持）。
+# 因此发布版必须同时含两种架构。
+UNIVERSAL="${UNIVERSAL:-1}"
+if [ "$UNIVERSAL" = "1" ]; then
+  X86_BIN="$ROOT/.build-x86/release/BypassMac"
+  if [ ! -f "$X86_BIN" ]; then
+    echo "  构建 x86_64…"
+    GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.bareRepository \
+      GIT_CONFIG_VALUE_0=all \
+      swift build -c release --triple x86_64-apple-macosx13.0 \
+        --disable-sandbox --cache-path .build-cache/spm-x86 \
+        --scratch-path .build-x86 2>&1 | tail -1
+  fi
+  if [ -f "$X86_BIN" ]; then
+    lipo -create "$APP/Contents/MacOS/BypassMac" "$X86_BIN" \
+      -output "$APP/Contents/MacOS/BypassMac.universal" 2>/dev/null \
+      && mv "$APP/Contents/MacOS/BypassMac.universal" "$APP/Contents/MacOS/BypassMac" \
+      && echo "  已合并: $(lipo -info "$APP/Contents/MacOS/BypassMac" 2>/dev/null \
+           | sed 's/.*are: //')"
+  else
+    echo "  ⚠️ 缺 x86_64 产物，仅含 arm64（Intel Mac 无法运行）"
+  fi
+else
+  echo "  跳过（UNIVERSAL=0），仅 arm64"
+fi
+
 echo "[5/5] ad-hoc 签名"
 # Sparkle 的 XPC 服务与 AutoUpdate.app 必须逐个签名，
 # 否则 --deep 可能漏掉，运行时校验失败。

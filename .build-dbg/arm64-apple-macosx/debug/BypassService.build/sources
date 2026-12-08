@@ -1,0 +1,15 @@
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Grab/GrabEngine.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Grab/ScheduleTimer.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Login/LoginService.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Order/OrderOutcome.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Order/OrderQueryService.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Order/OrderService.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Persist/Store.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Station/SaleTimeService.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Station/StationPriority.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Station/StationStore.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Support/ExtraInfoService.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Support/ServerConfigService.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Support/SystemIntegration.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Ticket/TicketService.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Waitlist/WaitlistService.swift

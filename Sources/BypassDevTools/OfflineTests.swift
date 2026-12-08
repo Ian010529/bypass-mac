@@ -886,7 +886,7 @@ public enum OfflineTests {
             let sizes = names.map { n -> (String, Int) in
                 let p = tmp.appendingPathComponent(n + ".log").path
                 let sz = (try? FileManager.default.attributesOfItem(atPath: p)[.size] as? Int) ?? 0
-                return (n, sz ?? 0)
+                return (n, sz)
             }
             let total = sizes.reduce(0) { $0 + $1.1 }
             r.equal(total, 3 * 1024, "三个文件共 3 KB")
@@ -1407,7 +1407,7 @@ public enum OfflineTests {
                     "SEC123#M|", "一等座 secretItem")
 
             // passengerInfo：票种#姓名#证件类型#证件号#allEncStr#0;
-            var p1 = Passenger(code: "1", name: "张三", idTypeCode: "1",
+            let p1 = Passenger(code: "1", name: "张三", idTypeCode: "1",
                                idNo: "110101199001011234",
                                passengerTypeName: "成人", phone: "",
                                isSelected: true, allEncStr: "ENC")

@@ -1,0 +1,115 @@
+{
+  "": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/BypassUI.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/BypassUI.o",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/primary.swiftdeps"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Component/PassengerPicker.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/PassengerPicker.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/PassengerPicker~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/PassengerPicker.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/PassengerPicker.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Component/SeatEditorSheet.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SeatEditorSheet.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SeatEditorSheet~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SeatEditorSheet.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SeatEditorSheet.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Component/SeatPickSheet.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SeatPickSheet.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SeatPickSheet~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SeatPickSheet.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SeatPickSheet.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Component/SuccessOverlay.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SuccessOverlay.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SuccessOverlay~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SuccessOverlay.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SuccessOverlay.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Design/DesignSystem.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/DesignSystem.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/DesignSystem~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/DesignSystem.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/DesignSystem.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Design/ResultGrid.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/ResultGrid.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/ResultGrid~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/ResultGrid.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/ResultGrid.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Screen/LoginGateView.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/LoginGateView.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/LoginGateView~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/LoginGateView.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/LoginGateView.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Screen/LogsView.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/LogsView.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/LogsView~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/LogsView.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/LogsView.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Screen/OrdersView.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/OrdersView.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/OrdersView~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/OrdersView.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/OrdersView.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Screen/QueryView.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/QueryView.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/QueryView~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/QueryView.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/QueryView.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Screen/ResultsPane.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/ResultsPane.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/ResultsPane~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/ResultsPane.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/ResultsPane.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Screen/RootGate.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/RootGate.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/RootGate~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/RootGate.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/RootGate.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Screen/RootView.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/RootView.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/RootView~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/RootView.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/RootView.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Screen/SettingsView.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SettingsView.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SettingsView~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SettingsView.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/SettingsView.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/Screen/TasksView.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/TasksView.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/TasksView~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/TasksView.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/TasksView.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/State/AppDiagnostics.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/AppDiagnostics.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/AppDiagnostics~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/AppDiagnostics.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/AppDiagnostics.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/State/AppEntry.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/AppEntry.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/AppEntry~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/AppEntry.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/AppEntry.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassUI/State/AppState.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/AppState.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/AppState~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/AppState.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassUI.build/AppState.dia"
+  }
+}

@@ -191,7 +191,7 @@ public final class Store {
         logDates().reduce(0) { sum, name in
             let p = logsDir.appendingPathComponent(name + ".log").path
             let sz = (try? fm.attributesOfItem(atPath: p)[.size] as? Int) ?? 0
-            return sum + (sz ?? 0)
+            return sum + sz
         }
     }
 
@@ -213,7 +213,7 @@ public final class Store {
         for name in logDates().reversed() {
             if total <= Self.logBudgetBytes { break }
             let url = logsDir.appendingPathComponent(name + ".log")
-            let sz = ((try? fm.attributesOfItem(atPath: url.path)[.size] as? Int) ?? 0) ?? 0
+            let sz = (try? fm.attributesOfItem(atPath: url.path)[.size] as? Int) ?? 0
             // 当天文件不删（正在写，删了会丢当前会话日志）
             if name == dayFormatter.string(from: Date()) { continue }
             try? fm.removeItem(at: url)

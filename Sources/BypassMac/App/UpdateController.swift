@@ -42,7 +42,8 @@ public final class UpdateController: ObservableObject {
         let debug = ProcessInfo.processInfo.environment["BYPASS_SPARKLE_DEBUG"] == "1"
         func e(_ m: String) {
             guard debug else { return }
-            e("\(m)")
+            // 同上：直接写 stderr，避免自我递归
+            FileHandle.standardError.write(Data("[sparkle] \(m)\n".utf8))
         }
         e("start() current=\(currentVersion) feed=\(feedConfigured)")
         if let c = controller { e("canCheckForUpdates = \(c.updater.canCheckForUpdates)") }
@@ -98,7 +99,10 @@ private final class UpdateCheckObserver: NSObject, SPUUpdaterDelegate {
     }
     private func e(_ m: String) {
         guard enabled else { return }
-        e("\(m)")
+        // 注意：这里必须直接写 stderr，不能再调用 e()。
+        // 之前批量替换时把它换成了 e("...")，造成无限递归，
+        // 在 BYPASS_SPARKLE_DEBUG=1 时会立刻栈溢出崩溃。
+        FileHandle.standardError.write(Data("[sparkle] \(m)\n".utf8))
     }
 
     func updater(_ updater: SPUUpdater,

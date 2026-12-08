@@ -10,8 +10,10 @@ extension KeyedDecodingContainer {
 
     /// 取一个值；缺失/类型不符 → 用 fallback
     public func tolerant<T: Decodable>(_ key: Key, _ fallback: T) -> T {
-        guard let v = try? decodeIfPresent(T.self, forKey: key) else { return fallback }
-        return v ?? fallback
+        // Swift 的 try? 会把 T? 展平成 T?（不再嵌套成 T??），
+        // 所以这里解一次包就够，不需要再 ?? fallback。
+        // try? 把 T? 展平为 T?，解一次包即可
+        return (try? decodeIfPresent(T.self, forKey: key)) ?? fallback
     }
 
     /// 取可选值；缺失/类型不符 → nil

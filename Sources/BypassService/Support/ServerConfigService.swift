@@ -59,18 +59,19 @@ public final class ServerConfigService {
     /// 缓存过期或强制时刷新
     public func refreshIfStale(force: Bool = false) async {
         if !force {
-            lock.lock()
-            let last = lastFetch
-            let have = _current != nil
-            lock.unlock()
+            // withLock 在 async 环境下是安全的（不会跨越 await 持锁）
+            let (last, have) = lock.withLock { (lastFetch, _current != nil) }
             if have, let last, Date().timeIntervalSince(last) < ttl { return }
         }
 
-        lock.lock()
-        if loading { lock.unlock(); return }
-        loading = true
-        lock.unlock()
-        defer { lock.lock(); loading = false; lock.unlock() }
+        // 「检查并置位」必须是原子的，否则两个并发 refresh 会重复请求
+        let alreadyLoading = lock.withLock {
+            if loading { return true }
+            loading = true
+            return false
+        }
+        if alreadyLoading { return }
+        defer { lock.withLock { loading = false } }
 
         await fetch()
     }
@@ -106,11 +107,12 @@ public final class ServerConfigService {
                 serverTimeText: str("nowStr"),
                 fetchedAt: Date())
 
-            lock.lock()
-            let old = _current
-            _current = cfg
-            lastFetch = Date()
-            lock.unlock()
+            let old = lock.withLock { () -> ServerConfig? in
+                let o = _current
+                _current = cfg
+                lastFetch = Date()
+                return o
+            }
 
             // 端点迁移是关键事件，必须显式记录
             if let old, old.queryUrl != cfg.queryUrl {

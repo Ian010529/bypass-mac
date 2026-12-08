@@ -358,7 +358,8 @@ struct SettingsView: View {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
-        panel.allowedFileTypes = SoundPlayer.extensions
+        // allowedFileTypes 自 macOS 12 起弃用，改用 UTType
+panel.allowedContentTypes = SoundPlayer.contentTypes
         panel.message = "选择抢到票时播放的音频"
         guard panel.runModal() == .OK, let url = panel.url else { return }
         if SoundPlayer.shared.importSound(from: url) {

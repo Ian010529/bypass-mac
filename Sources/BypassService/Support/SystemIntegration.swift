@@ -1,4 +1,5 @@
 import Foundation
+import UniformTypeIdentifiers
 import BypassNet
 import BypassDomain
 import AppKit
@@ -18,6 +19,11 @@ public final class SoundPlayer {
     private var repeatsLeft = 0
 
     public static let extensions = ["mp3", "wav", "m4a", "aiff", "caf"]
+
+    /// 与 extensions 对应的 UTType（NSOpenPanel 用；allowedFileTypes 已弃用）
+    public static var contentTypes: [UTType] {
+        extensions.compactMap { UTType(filenameExtension: $0) }
+    }
 
     /// 用户自定义音频目录（可写）：数据目录下的 Music/
     public var userMusicDir: URL {

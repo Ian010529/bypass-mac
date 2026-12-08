@@ -232,7 +232,7 @@ public struct HttpResult {
 
 public extension Dictionary where Key == String, Value == Any {
     /// 宽松布尔：兼容 true / "true" / 1 / "1" / "Y" / "N"
-    public func looseBool(_ key: String) -> Bool? {
+    func looseBool(_ key: String) -> Bool? {
         guard let v = self[key] else { return nil }
         if let b = v as? Bool { return b }
         if let n = v as? NSNumber {
@@ -249,7 +249,7 @@ public extension Dictionary where Key == String, Value == Any {
         return nil
     }
 
-    public func looseStr(_ key: String) -> String? {
+    func looseStr(_ key: String) -> String? {
         guard let v = self[key] else { return nil }
         if let s = v as? String { return s }
         if let b = v as? Bool { return b ? "true" : "false" }
@@ -263,7 +263,7 @@ public extension Dictionary where Key == String, Value == Any {
 
 public extension Error {
     /// 是否是"需要重新登录"类错误
-    public var isSessionExpired: Bool {
+    var isSessionExpired: Bool {
         if let e = self as? HttpError, case .sessionExpired = e { return true }
         let m = localizedDescription
         return m.contains("会话已过期") || m.contains("请重新登录")
@@ -276,7 +276,7 @@ public extension Error {
 /// 服务端证书是由代理临时签发的，严格的证书链校验必然失败。
 public final class NoRedirectDelegate: NSObject, URLSessionTaskDelegate {
     /// 是否信任代理签发的证书（仅用户显式开启时）
-    public var trustProxyCert = false
+    var trustProxyCert = false
 
     public func urlSession(_ session: URLSession, task: URLSessionTask,
                     willPerformHTTPRedirection response: HTTPURLResponse,
@@ -538,13 +538,13 @@ public final class HttpSession {
     private var blockedCount = 0
 
     /// 手动清除本地冷却（例如确认服务端已恢复时）
-    public func clearCooldown() {
+    func clearCooldown() {
         blockedUntil = nil
         blockedCount = 0
     }
 
     /// 只读判断：不在 getter 里改状态（原实现会顺手清空，导致并发下状态抖动）
-    public var isBlocked: Bool {
+    var isBlocked: Bool {
         guard let t = blockedUntil else { return false }
         return Date() < t
     }
@@ -569,11 +569,12 @@ public final class HttpSession {
             }
         }
 
-        throttleLock.lock()
-        let now = Date()
-        let slot = max(now, lastRequestAt.addingTimeInterval(minInterval))
-        lastRequestAt = slot
-        throttleLock.unlock()
+        let slot = throttleLock.withLock { () -> Date in
+            let now = Date()
+            let s = max(now, lastRequestAt.addingTimeInterval(minInterval))
+            lastRequestAt = s
+            return s
+        }
 
         let wait = slot.timeIntervalSinceNow
         if wait > 0 {

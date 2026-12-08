@@ -58,8 +58,14 @@ else
   fail=1
 fi
 
+# 通用二进制（arm64 + x86_64）每个架构各有一条 rpath，因此期望 ≥1
 n=$(otool -l "$BIN" 2>/dev/null | grep -c "@executable_path/../Frameworks" || true)
-check "rpath Frameworks" "1" "$n"
+if [ "$n" -ge 1 ]; then
+  printf "  ✅ %-24s %s\n" "rpath Frameworks" "$n"
+else
+  printf "  ❌ %-24s %s（期望 ≥1）\n" "rpath Frameworks" "$n"
+  fail=1
+fi
 
 # 5. 版本号已写入
 V=$(plutil -extract CFBundleShortVersionString raw \

@@ -1,0 +1,110 @@
+{
+  "": {
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/primary.swiftdeps"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Grab/GrabEngine.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/GrabEngine.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/GrabEngine.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/GrabEngine~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/GrabEngine.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/GrabEngine.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Grab/ScheduleTimer.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ScheduleTimer.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ScheduleTimer.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ScheduleTimer~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ScheduleTimer.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ScheduleTimer.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Login/LoginService.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/LoginService.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/LoginService.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/LoginService~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/LoginService.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/LoginService.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Order/OrderOutcome.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderOutcome.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderOutcome.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderOutcome~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderOutcome.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderOutcome.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Order/OrderQueryService.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderQueryService.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderQueryService.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderQueryService~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderQueryService.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderQueryService.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Order/OrderService.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderService.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderService.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderService~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderService.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/OrderService.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Persist/Store.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/Store.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/Store.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/Store~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/Store.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/Store.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Station/SaleTimeService.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/SaleTimeService.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/SaleTimeService.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/SaleTimeService~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/SaleTimeService.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/SaleTimeService.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Station/StationPriority.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/StationPriority.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/StationPriority.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/StationPriority~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/StationPriority.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/StationPriority.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Station/StationStore.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/StationStore.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/StationStore.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/StationStore~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/StationStore.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/StationStore.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Support/ExtraInfoService.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ExtraInfoService.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ExtraInfoService.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ExtraInfoService~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ExtraInfoService.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ExtraInfoService.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Support/ServerConfigService.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ServerConfigService.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ServerConfigService.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ServerConfigService~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ServerConfigService.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/ServerConfigService.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Support/SystemIntegration.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/SystemIntegration.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/SystemIntegration.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/SystemIntegration~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/SystemIntegration.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/SystemIntegration.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Ticket/TicketService.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/TicketService.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/TicketService.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/TicketService~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/TicketService.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/TicketService.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassService/Waitlist/WaitlistService.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/WaitlistService.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/WaitlistService.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/WaitlistService~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/WaitlistService.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-api/arm64-apple-macosx/debug/BypassService.build/WaitlistService.dia"
+  }
+}

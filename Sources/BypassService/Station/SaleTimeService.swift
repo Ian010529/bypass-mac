@@ -62,11 +62,13 @@ public final class SaleTimeService {
         if isLoaded { return }        // 内存里已有就不重复拉
         if loadFromCache() { return }
 
-        lock.lock()
-        if loading { lock.unlock(); return }
-        loading = true
-        lock.unlock()
-        defer { lock.lock(); loading = false; lock.unlock() }
+        let alreadyLoading = lock.withLock {
+            if loading { return true }
+            loading = true
+            return false
+        }
+        if alreadyLoading { return }
+        defer { lock.withLock { loading = false } }
 
         await fetch()
     }
@@ -74,7 +76,7 @@ public final class SaleTimeService {
     /// 强制刷新（用户点「更新起售时间」时用）
     public func refresh() async {
         try? FileManager.default.removeItem(at: cacheURL)
-        lock.lock(); byCode = [:]; loadedAt = nil; lock.unlock()
+        lock.withLock { byCode = [:]; loadedAt = nil }
         await fetch()
     }
 
@@ -129,7 +131,7 @@ public final class SaleTimeService {
             var m: [String: SaleTime] = [:]
             m.reserveCapacity(list.count)
             for t in list { m[t.telecode] = t }
-            lock.lock(); byCode = m; loadedAt = Date(); lock.unlock()
+            lock.withLock { byCode = m; loadedAt = Date() }
 
             if let data = try? JSONEncoder().encode(list) {
                 try? data.write(to: cacheURL, options: .atomic)

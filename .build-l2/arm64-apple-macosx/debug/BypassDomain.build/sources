@@ -1,0 +1,16 @@
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Model/AccountInfo.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Model/GrabTask.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Model/Log.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Model/OrderProgress.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Model/Passenger.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Model/Query.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Model/SaleTime.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Model/ServerConfig.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Model/Station.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Model/Train.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Model/WaitlistOrder.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Value/DebugFlags.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Value/IntervalFormat.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Value/Order.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Value/Proxy.swift
+/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassDomain/Value/TolerantDecode.swift

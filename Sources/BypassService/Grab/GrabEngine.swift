@@ -448,7 +448,7 @@ public final class GrabEngine: ObservableObject {
             try await waitlist.checkFace(train: train, seat: seat, date: date)
 
             // ── 2. 登记候补订单
-            try await waitlist.submit(train: train, seat: seat, date: date)
+            _ = try await waitlist.submit(train: train, seat: seat, date: date)
             log(.info, "候补[1/8] 订单已登记 \(tag)")
 
             // ── 3. 乘客初始化

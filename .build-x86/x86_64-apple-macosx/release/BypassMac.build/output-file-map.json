@@ -1,0 +1,25 @@
+{
+  "": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/BypassMac.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/BypassMac.o",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/primary.swiftdeps"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassMac/App/App.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/App.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/App~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/App.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/App.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassMac/App/Entry.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/Entry.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/Entry~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/Entry.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/Entry.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassMac/App/UpdateController.swift": {
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/UpdateController.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/UpdateController~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/UpdateController.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-x86/x86_64-apple-macosx/release/BypassMac.build/UpdateController.dia"
+  }
+}

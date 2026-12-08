@@ -24,8 +24,6 @@ public enum OrderCheck {
                     print("    \(o.trainDate) \(o.trainCode)  \(o.fromStation) → \(o.toStation)")
                     print("    \(o.startTime)-\(o.arriveTime)  \(o.seatTypeName)  \(o.passengerNames)")
                 }
-            } catch {
-                print("查询失败: \(error.localizedDescription)")
             }
             sem.signal()
         }

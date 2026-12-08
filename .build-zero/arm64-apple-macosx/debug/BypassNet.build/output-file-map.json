@@ -1,0 +1,19 @@
+{
+  "": {
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-zero/arm64-apple-macosx/debug/BypassNet.build/primary.swiftdeps"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassNet/Session/CookieStore.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-zero/arm64-apple-macosx/debug/BypassNet.build/CookieStore.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-zero/arm64-apple-macosx/debug/BypassNet.build/CookieStore.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-zero/arm64-apple-macosx/debug/BypassNet.build/CookieStore~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-zero/arm64-apple-macosx/debug/BypassNet.build/CookieStore.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-zero/arm64-apple-macosx/debug/BypassNet.build/CookieStore.dia"
+  },
+  "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/Sources/BypassNet/Transport/HttpSession.swift": {
+    "dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-zero/arm64-apple-macosx/debug/BypassNet.build/HttpSession.d",
+    "object": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-zero/arm64-apple-macosx/debug/BypassNet.build/HttpSession.swift.o",
+    "swiftmodule": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-zero/arm64-apple-macosx/debug/BypassNet.build/HttpSession~partial.swiftmodule",
+    "swift-dependencies": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-zero/arm64-apple-macosx/debug/BypassNet.build/HttpSession.swiftdeps",
+    "diagnostics": "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-zero/arm64-apple-macosx/debug/BypassNet.build/HttpSession.dia"
+  }
+}

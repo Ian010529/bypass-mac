@@ -1,0 +1,3 @@
+module BypassDevTools {
+    header "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-loc/arm64-apple-macosx/debug/BypassDevTools.build/include/BypassDevTools-Swift.h"
+}

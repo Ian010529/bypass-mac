@@ -64,7 +64,7 @@ public enum E2E {
 
             // ── 1. 余票查询
             print("\n[1] 余票查询与解析")
-            let store = StationStore.shared
+            _ = StationStore.shared   // 预热（不直接使用）
             let tickets = TicketService(http: http)
             var cond = QueryCondition()
             cond.fromStation = Station(name: "北京南", telecode: "VNP", pinyin: "", short: "")

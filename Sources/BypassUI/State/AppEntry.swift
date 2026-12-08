@@ -66,7 +66,6 @@ public enum AppEntry {
 
 
     /// 诊断用：直接触发一次「出票成功」，验证 App 内提示链路。
-    @discardableResult
 
 
     /// 设置「登录后自动执行的预置查询」。传 "出发|到达"。
