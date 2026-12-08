@@ -1,0 +1,43 @@
+# ── Python 虚拟环境（mitmproxy 抓包用，非项目代码）──
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# ── 构建产物 ──
+build/
+.build/
+.build-rel/
+.build-cache/
+*.xcodeproj
+*.xcworkspace
+
+# ── 抓包数据：含真实登录凭据（JSESSIONID / uamtk / RAIL_DEVICEID）──
+# !!! 绝对不能提交，否则泄露 12306 登录态 !!!
+capture/
+*.jsonl
+*.pcap
+*.pcapng
+
+# ── 本地运行时数据 ──
+Logs/
+*.log
+cookies.json
+config.json
+sale_times.json
+stations.json
+Music/
+
+# ── Sparkle 私钥（公钥在 Info.plist 里，私钥绝不入库）──
+*.key
+sparkle_private*
+appcast_private*
+
+# ── macOS ──
+.DS_Store
+._*
+
+# ── 编辑器 ──
+.vscode/
+.idea/
+*.swp
