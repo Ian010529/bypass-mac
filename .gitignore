@@ -41,3 +41,6 @@ appcast_private*
 .vscode/
 .idea/
 *.swp
+
+# 临时构建目录（交叉编译/验证用），不进仓库
+.build-*/

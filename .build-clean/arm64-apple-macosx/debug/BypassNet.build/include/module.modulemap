@@ -1,3 +1,0 @@
-module BypassNet {
-    header "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-clean/arm64-apple-macosx/debug/BypassNet.build/include/BypassNet-Swift.h"
-}

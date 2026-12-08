@@ -1,3 +1,0 @@
-module BypassService {
-    header "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-cw/arm64-apple-macosx/debug/BypassService.build/include/BypassService-Swift.h"
-}

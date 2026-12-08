@@ -1,3 +1,0 @@
-module BypassDomain {
-    header "/Users/ian/Documents/deepseek-harness/default-workspace/bypass-mac/.build-w/arm64-apple-macosx/debug/BypassDomain.build/include/BypassDomain-Swift.h"
-}
