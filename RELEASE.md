@@ -85,6 +85,31 @@ Scripts/build_app.sh release x86_64
 open build/BypassMac.app     # 窗口能出现才算通过
 ```
 
+## 线上校验（发布后必做）
+
+```bash
+Scripts/verify_live.sh
+```
+
+检查：两个 appcast 可达、指向的 zip 存在、有 EdDSA 签名、
+下载页含架构选择、页面所有链接无死链。
+
+### ⚠️ 一个踩过的坑
+
+推送 gh-pages 时**不要**用本地的 `origin/gh-pages` 引用去重建分支：
+
+```bash
+# 错：origin/gh-pages 可能是陈旧的（上次 force push 后没 fetch）
+git archive origin/gh-pages | tar -x -C "$TMP"
+
+# 对：从本地 build/appcast/ 重新组装全部文件
+cp build/appcast/*.xml build/appcast/*.zip "$TMP/"
+```
+
+曾经因为这样重建，把分架构的 appcast 和 zip 全覆盖掉了，
+下载页链接指向已删除的文件——页面能打开，但下载和自动更新全坏。
+`verify_live.sh` 就是为了拦住这种情况。
+
 ## 更新检测自测
 
 ```bash
